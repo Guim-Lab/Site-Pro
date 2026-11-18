@@ -5,12 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     
     <title>Guillaume Clot | Portfolio & CV Étudiant Ingénieur Informatique</title>
-    <meta name="description" content="Portfolio et CV de Guillaume Clot, étudiant en 2ème année de cycle ingénieur informatique au CESI. Recherche d'un stage de technicien supérieur (8 à 12 semaines dès le 5 avril 2027) et d'une alternance pour la 3ème année.">
-    <meta name="keywords" content="Guillaume Clot, CV Guillaume Clot, Portfolio Guillaume Clot, Ingénieur Informatique, CESI, Aix-les-Milles, C, STM32, Réseaux, POO, Développement Web, Stage informatique, Alternance ingénieur">
+    <meta name="description" content="Portfolio et CV de Guillaume Clot, étudiant en 2ème année de cycle ingénieur informatique au CESI. Créateur de MédiNotes. Recherche d'un stage (dès le 5 avril 2027) et d'une alternance.">
+    <meta name="keywords" content="Guillaume Clot, MédiNotes, CV Guillaume Clot, Portfolio Guillaume Clot, Ingénieur Informatique, CESI, Aix-les-Milles, C, STM32, Next.js, React, TypeScript, Stage informatique, Alternance ingénieur">
     <meta name="author" content="Guillaume Clot">
     
     <meta property="og:title" content="Guillaume Clot | Portfolio & CV Ingénieur Informatique">
-    <meta property="og:description" content="Étudiant en 2ème année de cycle ingénieur informatique au CESI Aix-en-Provence. Recherche stage Bac+2 dès avril 2027 et alternance.">
+    <meta property="og:description" content="Étudiant en 2ème année de cycle ingénieur informatique au CESI. Découvrez mes projets (MédiNotes, STM32) et mon parcours.">
     <meta property="og:type" content="website">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -329,7 +329,7 @@
 
         .projects-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
             gap: 30px;
         }
 
@@ -342,17 +342,72 @@
             transition: transform 0.3s;
             text-decoration: none;
             color: inherit;
-            display: block;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
             cursor: pointer;
+            position: relative;
         }
 
         .project-card:hover { 
             transform: translateY(-5px); 
             box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
         }
-        .project-card i { font-size: 2rem; color: var(--secondary); margin-bottom: 15px; }
+
+        /* Mise en avant spécifique pour MédiNotes */
+        .project-card.featured {
+            background: linear-gradient(145deg, #ffffff 0%, #eff6ff 100%);
+            border-top: 4px solid var(--primary);
+            border: 1px solid var(--accent);
+            border-top-width: 5px;
+        }
+
+        .project-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: var(--secondary);
+            color: var(--white);
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .project-card i.card-icon { font-size: 2rem; color: var(--secondary); margin-bottom: 15px; }
+        .project-card.featured i.card-icon { color: var(--primary); }
         .project-card h3 { color: var(--primary); margin-bottom: 10px; }
-        .project-card p { color: var(--text-light); font-size: 0.95rem; }
+        .project-card p { color: var(--text-light); font-size: 0.95rem; margin-bottom: 15px; }
+
+        .project-stack {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: auto;
+            padding-top: 10px;
+        }
+
+        .stack-pill {
+            background: var(--white);
+            color: var(--primary);
+            border: 1px solid #cbd5e1;
+            font-size: 0.75rem;
+            font-weight: 600;
+            padding: 3px 8px;
+            border-radius: 6px;
+        }
+
+        .card-link-hint {
+            margin-top: 15px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--secondary);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
 
         /* --- FOOTER / CONTACT --- */
         footer {
@@ -394,8 +449,8 @@
             <a href="https://www.linkedin.com/in/guillaume-clot-221b312a5/" target="_blank" class="btn btn-blue">
                 <i class="fa-brands fa-linkedin"></i> LinkedIn
             </a>
-            <a href="https://www.malt.fr/profile/guillaumeclot" target="_blank" class="btn btn-outline">
-                <i class="fa-solid fa-briefcase"></i> Profil Malt
+            <a href="https://medinotes-tan.vercel.app" target="_blank" class="btn btn-outline">
+                <i class="fa-solid fa-stethoscope"></i> Découvrir MédiNotes
             </a>
             <a href="./Guillaume_Clot_CV_ATS.pdf" target="_blank" class="btn btn-outline">
                 <i class="fa-solid fa-file-pdf"></i> Voir mon CV
@@ -410,8 +465,8 @@
         <h2 class="section-title">À propos de moi</h2>
         <div class="about-content">
             <div class="about-text">
-                <p>Bonjour ! Je suis étudiant en <strong>2ème année de cycle ingénieur, spécialité Informatique</strong> au CESI d'Aix-les-Milles. Passionné par le développement logiciel, les réseaux et l'informatique bas niveau, je développe de solides compétences en C (microcontrôleurs), Programmation Orientée Objet, Réseaux et Développement Web.</p>
-                <p>Actuellement à la recherche d'un <strong>stage de technicien supérieur (Bac +2)</strong> d'une durée de <strong>8 à 12 semaines à compter du 5 avril 2027</strong>. Ce stage s'inscrit dans une démarche à long terme, avec la volonté d'évoluer vers un contrat d'<strong>alternance pour ma 3ème année d'école d'ingénieur</strong>.</p>
+                <p>Bonjour ! Je suis étudiant en <strong>2ème année de cycle ingénieur, spécialité Informatique</strong> au CESI d'Aix-les-Milles. Passionné par les systèmes embarqués, l'architecture réseau et le développement d'applications concrètes, je développe des compétences aussi bien bas niveau (C sur microcontrôleurs) que full-stack (Next.js, TypeScript, intégration IA).</p>
+                <p>Je suis actuellement à la recherche d'un <strong>stage de technicien supérieur (Bac +2)</strong> d'une durée de <strong>8 à 12 semaines à compter du 5 avril 2027</strong>, avec l'objectif de poursuivre sur un contrat d'<strong>alternance pour ma 3ème année d'école d'ingénieur</strong>.</p>
             </div>
             <div class="about-details">
                 <ul>
@@ -434,7 +489,7 @@
                     <div class="timeline-date">2026 - En cours</div>
                     <h3>Cycle Ingénieur - Spécialité Informatique (2ème année)</h3>
                     <h4>CESI - Aix-les-Milles</h4>
-                    <p>Développement C sur microcontrôleurs (STM32), administration et architectures réseaux, Programmation Orientée Objet (POO) et développement web full-stack par projets.</p>
+                    <p>Développement C sur microcontrôleurs (STM32), administration et architectures réseaux, Programmation Orientée Objet (C++ / POO) et développement web full-stack par projets.</p>
                 </div>
             </div>
 
@@ -467,12 +522,12 @@
                 <h3>Hard Skills</h3>
                 <div class="tags">
                     <span class="tag"><i class="fa-solid fa-microchip"></i> C / C++ (STM32 / Embarqué)</span>
+                    <span class="tag"><i class="fa-brands fa-react"></i> Next.js / React / TypeScript</span>
                     <span class="tag"><i class="fa-solid fa-network-wired"></i> Réseaux & Architecture</span>
-                    <span class="tag"><i class="fa-solid fa-code"></i> POO (Java / C++)</span>
-                    <span class="tag"><i class="fa-solid fa-globe"></i> Dev Web (HTML, CSS, JS)</span>
+                    <span class="tag"><i class="fa-solid fa-database"></i> SQL / Supabase</span>
+                    <span class="tag"><i class="fa-solid fa-robot"></i> Intégration API IA (Gemini)</span>
                     <span class="tag"><i class="fa-brands fa-python"></i> Python (NumPy, SciPy)</span>
-                    <span class="tag"><i class="fa-solid fa-database"></i> SQL / SGBD</span>
-                    <span class="tag"><i class="fa-brands fa-git-alt"></i> Git & VS Code</span>
+                    <span class="tag"><i class="fa-brands fa-git-alt"></i> Git & Déploiement Vercel</span>
                 </div>
             </div>
             <div class="skills-box">
@@ -486,32 +541,88 @@
             </div>
         </div>
 
-        <h3 style="color: var(--primary); margin-bottom: 30px; text-align: center;">Projets Techniques Réalisés (Cliquez pour voir les détails/PDF)</h3>
+        <h3 style="color: var(--primary); margin-bottom: 30px; text-align: center;">Réalisations & Projets Techniques</h3>
         
         <div class="projects-grid">
             
-            <a href="./Projet Worldwide Weather Watcher.pdf" target="_blank" class="project-card">
-                <i class="fa-solid fa-cloud-sun-rain"></i>
-                <h3>Worldwide Weather Watcher (WWW)</h3>
-                <p>Développement d'une station météo embarquée sur carte STM32 Nucleo. Programmation bas niveau en C et Assembler, gestion des capteurs et machines à états finis.</p>
+            <!-- PROJET PHARE : MEDINOTES -->
+            <a href="https://medinotes-tan.vercel.app" target="_blank" rel="noopener noreferrer" class="project-card featured">
+                <span class="project-badge">App en ligne</span>
+                <div>
+                    <i class="fa-solid fa-stethoscope card-icon"></i>
+                    <h3>MédiNotes — Révision Médicale IA</h3>
+                    <p>Application web conçue pour les étudiants en médecine : génération automatique de synthèses de cours, création de QCM interactifs par IA et partage instantané par lien ou QR code.</p>
+                </div>
+                <div>
+                    <div class="project-stack">
+                        <span class="stack-pill">Next.js</span>
+                        <span class="stack-pill">React</span>
+                        <span class="stack-pill">TypeScript</span>
+                        <span class="stack-pill">Supabase</span>
+                        <span class="stack-pill">API Gemini</span>
+                        <span class="stack-pill">Vercel</span>
+                    </div>
+                    <div class="card-link-hint">
+                        Tester l'application <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                    </div>
+                </div>
             </a>
 
+            <!-- PROJET STM32 -->
+            <a href="./Projet Weather Station STM32.pdf" target="_blank" class="project-card">
+                <div>
+                    <i class="fa-solid fa-cloud-sun-rain card-icon"></i>
+                    <h3>Worldwide Weather Watcher (WWW)</h3>
+                    <p>Conception d'une station météo embarquée sur carte STM32 Nucleo. Programmation bas niveau en C, gestion de capteurs environnementaux (BME280, GPS, RTC) et machines à états finis.</p>
+                </div>
+                <div>
+                    <div class="project-stack">
+                        <span class="stack-pill">C Embarqué</span>
+                        <span class="stack-pill">STM32</span>
+                        <span class="stack-pill">Capteurs I2C/UART</span>
+                    </div>
+                    <div class="card-link-hint">
+                        Voir le dossier PDF <i class="fa-solid fa-file-pdf"></i>
+                    </div>
+                </div>
+            </a>
+
+            <!-- PROJET STRONG BOX -->
             <a href="./Projet Strongbox 3000.pdf" target="_blank" class="project-card">
-                <i class="fa-solid fa-vault"></i>
-                <h3>Projet Strong Box</h3>
-                <p>Conception d'un système d'authentification multiniveaux sur Arduino (scans virtuels, chiffrement RSA, contrôle d'accès sécurisé).</p>
+                <div>
+                    <i class="fa-solid fa-vault card-icon"></i>
+                    <h3>Projet Strong Box</h3>
+                    <p>Conception d'un système d'authentification multiniveaux sur Arduino intégrant des scans virtuels, du chiffrement RSA et un contrôle d'accès matériel sécurisé.</p>
+                </div>
+                <div>
+                    <div class="project-stack">
+                        <span class="stack-pill">Arduino</span>
+                        <span class="stack-pill">C++</span>
+                        <span class="stack-pill">Chiffrement RSA</span>
+                    </div>
+                    <div class="card-link-hint">
+                        Voir le dossier PDF <i class="fa-solid fa-file-pdf"></i>
+                    </div>
+                </div>
             </a>
             
+            <!-- PROJET TRAITEMENT DU SIGNAL -->
             <a href="./Projet Traitement du Signal.pdf" target="_blank" class="project-card">
-                <i class="fa-solid fa-tower-broadcast"></i>
-                <h3>Traitement du Signal</h3>
-                <p>Transmission audio numérique incluant l'étude et l'implémentation du codage FSK et Manchester.</p>
-            </a>
-
-            <a href="./Projet Base de Données.pdf" target="_blank" class="project-card">
-                <i class="fa-solid fa-server"></i>
-                <h3>Base de Données & SQL</h3>
-                <p>Conception, modélisation conceptuelle et requêtage avancé d'une base de données relationnelle.</p>
+                <div>
+                    <i class="fa-solid fa-tower-broadcast card-icon"></i>
+                    <h3>Traitement du Signal</h3>
+                    <p>Projet de transmission audio numérique incluant la modélisation, l'étude et l'implémentation logicielle du codage FSK et Manchester.</p>
+                </div>
+                <div>
+                    <div class="project-stack">
+                        <span class="stack-pill">Python</span>
+                        <span class="stack-pill">NumPy / SciPy</span>
+                        <span class="stack-pill">FSK / Manchester</span>
+                    </div>
+                    <div class="card-link-hint">
+                        Voir le dossier PDF <i class="fa-solid fa-file-pdf"></i>
+                    </div>
+                </div>
             </a>
 
         </div>
@@ -520,9 +631,10 @@
     <footer>
         <p>© 2026 Guillaume Clot - Tous droits réservés.</p>
         <div class="social-links" style="margin-top: 15px;">
-            <a href="https://www.linkedin.com/in/guillaume-clot-221b312a5/" target="_blank" style="color: white; font-size: 1.5rem;"><i class="fa-brands fa-linkedin"></i></a>
-            <a href="mailto:guillaume.clot128@gmail.com" style="color: white; font-size: 1.5rem;"><i class="fa-solid fa-envelope"></i></a>
-            <a href="https://www.malt.fr/profile/guillaumeclot" target="_blank" style="color: white; font-size: 1.5rem;"><i class="fa-solid fa-briefcase"></i></a>
+            <a href="https://www.linkedin.com/in/guillaume-clot-221b312a5/" target="_blank" style="color: white; font-size: 1.5rem;" title="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+            <a href="https://github.com/Guim-Lab" target="_blank" style="color: white; font-size: 1.5rem;" title="GitHub"><i class="fa-brands fa-github"></i></a>
+            <a href="https://medinotes-tan.vercel.app" target="_blank" style="color: white; font-size: 1.5rem;" title="MédiNotes"><i class="fa-solid fa-stethoscope"></i></a>
+            <a href="mailto:guillaume.clot128@gmail.com" style="color: white; font-size: 1.5rem;" title="Email"><i class="fa-solid fa-envelope"></i></a>
         </div>
     </footer>
 
